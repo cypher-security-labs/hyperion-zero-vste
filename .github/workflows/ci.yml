@@ -1,4 +1,4 @@
-﻿name: Hyperion-Zero CI
+name: Hyperion-Zero CI
 
 on:
   push:
@@ -11,7 +11,7 @@ env:
 
 jobs:
   build-and-test:
-    name: Build, Test & Verify Zero-Warnings
+    name: Build, Test, Clippy & Verify Zero-Warnings
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,12 +19,17 @@ jobs:
 
       - name: Install Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: Check compilation (no warnings allowed)
-        run: RUSTFLAGS="-D warnings" cargo check --all-targets
+      - name: Check code formatting
+        run: cargo fmt -- --check
+
+      - name: Run Clippy (zero warnings policy)
+        run: cargo clippy --all-targets -- -D warnings
 
       - name: Run Enclave Integration Suite
         run: cargo test --test enclave_integration

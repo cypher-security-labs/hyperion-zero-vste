@@ -13,4 +13,3 @@ impl<const N: usize> SimdMatrixEngine<N> {
         }
     }
 }
-
