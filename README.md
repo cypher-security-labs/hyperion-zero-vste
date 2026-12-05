@@ -34,7 +34,7 @@ Measured via `criterion` (Release profile, stack-only execution):
 | `CryptoIntegrityEngine` | 4x4 (`f32`) | **~523.06 ns** | 0 bytes (Stack) |
 | `CryptoIntegrityEngine` | 16x16 (`f32`) | **~4.78 µs** | 0 bytes (Stack) |
 
-*(Note: Hardware results vary slightly depending on CPU microarchitecture and SIMD register width.)*
+*(Note: Hardware results vary slightly depending on CPU microarchitecture; uses safe Rust and compiler auto-vectorization rather than explicit SIMD intrinsics.)*
 
 ---
 
